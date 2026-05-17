@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build artefacts
+dist/
+build/
+coverage/
+
+# OBD CLI itself doesn't need to commit the sandbox test project
+# (it's a scratch area for trying the framework manually)
+test proj/
+
+# Local Claude Code settings (per-user)
+.claude/settings.local.json

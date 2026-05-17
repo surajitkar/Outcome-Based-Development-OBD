@@ -1,0 +1,14 @@
+{
+  "name": "obd",
+  "version": "0.1.0",
+  "description": "Outcome-Based Development CLI — scaffold Claude Code subagent workflows",
+  "type": "module",
+  "bin": { "obd": "./src/cli.js" },
+  "files": ["src/", "README.md"],
+  "engines": { "node": ">=18.0.0" },
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage test/**/*.test.js"
+  }
+}
