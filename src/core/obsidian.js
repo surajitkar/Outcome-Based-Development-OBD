@@ -100,14 +100,22 @@ export function mcpJson({ github = false } = {}) {
 
 /**
  * Builds .claude/settings.local.json — local-only MCP servers.
- * Gitignored. Used for Obsidian since it runs on localhost.
+ * Gitignored. Used for Obsidian since it runs on localhost with a per-machine token.
+ *
+ * Obsidian config uses the Local REST API plugin's HTTPS endpoint.
+ * The Bearer token is unique per Obsidian install — find it in:
+ *   Obsidian → Settings → Local REST API → API Key
+ * Token defaults to a placeholder the user must replace.
  */
-export function localSettings({ obsidian = false } = {}) {
+export function localSettings({ obsidian = false, obsidianToken = 'REPLACE_WITH_TOKEN_FROM_OBSIDIAN_REST_API_PLUGIN' } = {}) {
   const mcpServers = {};
   if (obsidian) {
     mcpServers.obsidian = {
-      command: 'npx',
-      args: ['mcp-remote', 'http://localhost:22360/sse'],
+      type: 'http',
+      url: 'https://127.0.0.1:27124/mcp',
+      headers: {
+        Authorization: `Bearer ${obsidianToken}`,
+      },
     };
   }
   return Object.keys(mcpServers).length

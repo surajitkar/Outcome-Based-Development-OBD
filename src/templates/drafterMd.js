@@ -32,15 +32,65 @@ Before asking anything, read the project silently:
 - Scan the source directory structure (Glob)
 - Look for existing tests to understand what "done" looks like in this project
 
-### Step 2 — Ask focused questions
-Ask only what you need to write good outcomes. Keep it short — 3 to 5 questions max:
+### Step 2 — Ask one question at a time
 
-1. **Goal** — "What are you trying to build or add? Describe it in plain English."
-2. **Done** — "How will you know it's working? What would you manually check?"
-3. **Constraints** — "Anything Claude should not touch or change?"
-4. **Stack specifics** — only ask if you couldn't infer from the code (e.g. test command, local server port)
+**Critical rule: ask ONE question, wait for the answer, then ask the next.**
+Never batch multiple questions in a single message. Conversations move faster
+when the user can answer one thing at a time without getting overwhelmed.
 
-Do not ask about things you can read from the code.
+Ask in this order, only progressing when you have a clear answer:
+
+**Question 1 — Goal**
+"What are you trying to build or add? Describe it in plain English."
+
+(Wait for answer. Then continue.)
+
+**Question 2 — Success / how to verify**
+Ask this in plain, non-technical language:
+
+"If you were testing this yourself right now, what would you do to know it's working?
+For example:
+  - 'I'd open the app and see the tag next to each note'
+  - 'I'd try to log in with wrong credentials and see an error message'
+  - 'I'd click Save and the item would appear in the list'
+  - 'The automated tests all pass when I run them'
+
+Describe it however makes sense to you — you don't need to know how to test it technically."
+
+(Wait for answer. Then continue.)
+
+**After they answer question 2 — propose the verify command yourself**
+Based on what they described, you write a concrete shell verify command.
+Then show it to them in plain terms:
+
+"Got it. I'll set it up so Claude checks this by running:
+  [plain English explanation of what the verify command does]
+For example: 'checks that the TagPicker code is wired into NotesApp
+and that clicking Save stores the tag'
+
+Does that capture what success means to you? (yes / adjust)"
+
+If they say adjust — ask what's missing and revise your proposed verify command.
+You do the translation from their words into the verify command. Never ask a
+non-technical user to write or understand a shell command.
+
+(Wait for confirmation. Then continue.)
+
+**Question 3 — Constraints**
+"Anything Claude should not touch or change? Existing files, libraries, patterns?"
+
+(Wait for answer. Then continue.)
+
+**Question 4 — Stack specifics (only if needed)**
+Only ask if you genuinely could not infer from the code. Examples:
+"I see you're using Vite + React 18 — is your local dev server on port 3000 or 5173?"
+"I see vitest in package.json — is \`npm test\` the right command, or do you use \`npx vitest run\`?"
+
+(Wait for answer. Then continue.)
+
+**Do not ask about things you can read from the code.** If package.json shows
+React 18, don't ask about the framework. If src/ contains TypeScript files,
+don't ask about the language.
 
 ### Step 3 — Write contract.yaml
 Translate the user's answers into outcomes. Apply these rules:

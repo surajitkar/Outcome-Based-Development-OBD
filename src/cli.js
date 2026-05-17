@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { init } from './commands/init.js';
 import { update } from './commands/update.js';
+import { mode } from './commands/mode.js';
 import { draft } from './commands/draft.js';
 import { run } from './commands/run.js';
 import { status } from './commands/status.js';
@@ -11,7 +12,7 @@ import { serve } from './commands/serve.js';
 
 const [,, command, ...args] = process.argv;
 
-const commands = { init, update, draft, run, status, verify, reset, open, serve };
+const commands = { init, update, mode, draft, run, status, verify, reset, open, serve };
 
 if (!command || command === '--help' || command === '-h') {
   console.log(`OBD — Outcome-Based Development CLI
@@ -21,6 +22,7 @@ Usage: obd <command> [args]
 Commands:
   init [name]            Scaffold OBD files in current directory
   update                 Refresh framework files to latest version (preserves contract + state)
+  mode [solo|coord.|default]  Force Builder mode for this project (overrides all flags)
   draft                  Let Claude interview you and write contract.yaml
   draft --issue <n>      Pull GitHub issue #n and use it to write contract.yaml
   draft --godspeed       Autonomous mode (no permission prompts)

@@ -8,11 +8,11 @@ created: {date}
 status: active
 # tracker: github   # filled in by obd init if GitHub repo detected
 
-# Builder mode for this contract (default for all outcomes):
-#   solo        — Builder implements directly, never spawns sub-agents
-#   coordinator — Builder writes interface contract and spawns parallel workers
-# Override per outcome by adding builder_mode: coordinator to the outcome entry.
-builder_mode: solo
+# Builder mode (solo or coordinator) is set per project via the CLI:
+#   obd mode coordinator    — all outcomes built with parallel workers
+#   obd mode solo           — all outcomes built sequentially (default)
+#   obd mode default        — fall back to solo
+# Stored in .obd/builder_mode. Not configured in this file.
 
 # High-level goal — prose only, no implementation details
 goal: >

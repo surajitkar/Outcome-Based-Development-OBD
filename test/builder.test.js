@@ -24,25 +24,23 @@ describe('builder.md template', () => {
     assert.ok(BUILDER_MD.includes('assumption'));
   });
 
-  // Flag-based mode selection (new)
-  it('mode chosen by flag, not by metrics', () => {
-    assert.ok(BUILDER_MD.includes('decided by an explicit flag'));
+  // Single-source mode selection — one file decides
+  it('mode decided entirely by .obd/builder_mode', () => {
+    assert.ok(BUILDER_MD.includes('.obd/builder_mode'));
+    assert.ok(BUILDER_MD.includes('one file decides') || BUILDER_MD.includes('one file'));
   });
 
-  it('reads outcome.builder_mode first', () => {
-    assert.ok(BUILDER_MD.includes('outcome.builder_mode'));
+  it('explicitly states no contract or per-outcome flags', () => {
+    assert.ok(BUILDER_MD.includes('No flags in contract.yaml'));
+    assert.ok(BUILDER_MD.includes('no per-outcome'));
   });
 
-  it('falls back to contract.builder_mode', () => {
-    assert.ok(BUILDER_MD.includes('contract.builder_mode'));
+  it('defaults to solo when file missing or not coordinator', () => {
+    assert.ok(BUILDER_MD.includes('Otherwise → use Solo'));
   });
 
-  it('defaults to solo when no flag set', () => {
-    assert.ok(BUILDER_MD.includes('Fallback: `solo`') || BUILDER_MD.includes('Fallback: solo'));
-  });
-
-  it('hard override forces Solo for known unsafe conditions', () => {
-    assert.ok(BUILDER_MD.includes('Hard override'));
+  it('safety fallback forces Solo for unsafe conditions', () => {
+    assert.ok(BUILDER_MD.includes('Safety fallback') || BUILDER_MD.includes('safety fallback'));
     assert.ok(BUILDER_MD.includes('Fewer than 3 files'));
   });
 
@@ -176,19 +174,16 @@ describe('builder.md template', () => {
   });
 });
 
-describe('contract.yaml template builder_mode field', () => {
-  it('documents the builder_mode field', async () => {
+describe('contract.yaml template — no builder_mode field', () => {
+  it('does NOT include builder_mode as an active config field', async () => {
     const { CONTRACT_YAML } = await import('../src/templates/contractYaml.js');
-    assert.ok(CONTRACT_YAML.includes('builder_mode'));
+    // Should not have an active key like "builder_mode: solo" — only comments referencing the CLI
+    const activeKey = /^builder_mode:\s/m;
+    assert.equal(CONTRACT_YAML.search(activeKey), -1);
   });
 
-  it('defaults builder_mode to solo', async () => {
+  it('references the obd mode CLI for setting builder mode', async () => {
     const { CONTRACT_YAML } = await import('../src/templates/contractYaml.js');
-    assert.ok(CONTRACT_YAML.includes('builder_mode: solo'));
-  });
-
-  it('explains coordinator option', async () => {
-    const { CONTRACT_YAML } = await import('../src/templates/contractYaml.js');
-    assert.ok(CONTRACT_YAML.includes('coordinator'));
+    assert.ok(CONTRACT_YAML.includes('obd mode'));
   });
 });

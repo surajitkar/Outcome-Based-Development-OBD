@@ -92,22 +92,20 @@ in the output — it is thinking, not output.
 
 ---
 
-## Step 2 — Choose Mode (from contract flag)
+## Step 2 — Choose Mode (one file decides)
 
-The mode is decided by an explicit flag, not by you. Read in this order of precedence:
+Read \`.obd/builder_mode\`:
+- If it exists and contains \`coordinator\` → use Coordinator mode
+- Otherwise → use Solo mode
 
-1. \`outcome.builder_mode\` — per-outcome override (if present)
-2. \`contract.builder_mode\` — contract-wide default (if present)
-3. Fallback: \`solo\`
+That's the entire decision. No flags in contract.yaml, no per-outcome overrides, no precedence chain.
 
-Use that mode and skip to the appropriate section below.
-
-**Hard override — always fall back to Solo regardless of flag:**
+**Safety fallback — use Solo even if file says coordinator, if:**
 - A previous coordinator attempt failed with integration errors (check \`attempt_history\`)
 - Fewer than 3 files total need changing
 - Any file in the planned workstream is in \`do_not_touch\`
 
-If any override fires, log the reason in BUILDER DONE under \`mode_override_reason\`.
+If a fallback fires, log the reason in BUILDER DONE under \`mode_override_reason\`.
 
 ---
 
@@ -259,7 +257,7 @@ After completing your implementation (either mode), output exactly this block:
 \`\`\`
 BUILDER DONE
 mode: solo|coordinator
-mode_source: outcome_flag|contract_flag|default|override
+mode_source: builder_mode_file|default|safety_fallback
 mode_override_reason: <text if mode was overridden, else empty>
 complexity_metrics:
   I_p: <0.0|1.0>  # parallelisability — reason: <one line>
